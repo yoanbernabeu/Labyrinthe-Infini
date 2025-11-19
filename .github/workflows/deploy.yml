@@ -33,6 +33,10 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          GITHUB_PAGES: 'true'
+          NODE_ENV: 'production'
+          REPO_NAME: ${{ github.event.repository.name }}
         run: npm run build
 
       - name: Setup Pages

@@ -119,15 +119,25 @@ Le projet est configuré pour se déployer automatiquement sur GitHub Pages via 
    - Ou manuellement via l'onglet `Actions`
 
 3. **Le site sera disponible** à :
-   - `https://votre-username.github.io/InfinitWolfenstein/`
+   - `https://yoanbernabeu.github.io/Labyrinthe-Infini/`
 
 ### Configuration manuelle
 
-Si vous devez modifier le nom du repository dans `vite.config.ts`, changez la ligne :
+**⚠️ IMPORTANT :** Si votre repository GitHub a un nom différent de `Labyrinthe-Infini`, modifiez le fichier `vite.config.ts` :
+
 ```typescript
-base: process.env.NODE_ENV === 'production' ? '/InfinitWolfenstein/' : '/',
+const REPO_NAME = 'VOTRE-NOM-DE-REPO'  // Changez cette ligne
 ```
-Remplacez `InfinitWolfenstein` par le nom de votre repository.
+
+**Note :** Le workflow GitHub Actions détecte automatiquement le nom du repository, donc normalement aucune modification n'est nécessaire.
+
+### Résolution des problèmes 404
+
+Si les fichiers JS/CSS retournent une erreur 404 :
+1. Vérifiez que le nom dans `vite.config.ts` correspond exactement au nom de votre repository GitHub
+2. Assurez-vous que le fichier `.nojekyll` est présent à la racine
+3. Vérifiez que GitHub Pages utilise bien "GitHub Actions" comme source
+4. Le workflow définit automatiquement `GITHUB_PAGES=true` lors du build
 
 ## 📝 Notes de développement
 
